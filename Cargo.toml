@@ -20,6 +20,7 @@ members = [
     "cosmic-applet-input-sources",
     "cosmic-applet-a11y",
     "cosmic-applets-config",
+    "cosmic-applet-weather",
 ]
 
 resolver = "3"
@@ -63,6 +64,9 @@ tracing-log = "0.2.0"
 tokio = { version = "1.49.0", features = ["full"] }
 serde = { version = "1.0.228", features = ["derive"] }
 zlink = "0.8.0"
+cosmic-theme = { git = "https://github.com/pop-os/libcosmic", package = "cosmic-theme" }
+iced = { git = "https://github.com/pop-os/iced", features = ["tokio", "tiny-skia"] }
+async-channel = "2.3"
 
 [profile.release]
 opt-level = 3

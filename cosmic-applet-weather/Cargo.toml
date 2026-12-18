@@ -1,0 +1,36 @@
+[package]
+name = "cosmic-applet-weather"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Weather applet for COSMIC desktop using open-meteo.com API"
+repository = "https://github.com/usuario/cosmic-applet-weather"
+authors = ["Andre <usuario@exemplo.com>"]
+
+[dependencies]
+cosmic-applets-config = { workspace = true }
+cosmic-launch = { workspace = true, features = ["systemd", "tokio"] }
+libcosmic = { workspace = true }
+i18n-embed = { workspace = true }
+i18n-embed-fl = { workspace = true }
+rust-embed = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-log = { workspace = true }
+tracing-subscriber = { workspace = true }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+serde = { workspace = true }
+serde_json = "1.0"
+thiserror = "2.0"
+zbus = { workspace = true }
+async-trait = "0.1"
+urlencoding = "2.1"
+jiff = "1.0"
+
+[build-dependencies]
+i18n-embed = { workspace = true }
+
+[profile.release]
+lto = true
+opt-level = 3
+panic = "abort"
